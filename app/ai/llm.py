@@ -11,7 +11,7 @@ def get_llm() -> BaseChatModel:
     return init_chat_model(
         model=settings.chat_model,
         model_provider=settings.chat_model_provider,
-        base_url=settings.ollama_base_url, # TODO нужен?
+        base_url=settings.ollama_base_url,
         api_key=settings.chat_model_api_key,
         timeout=settings.chat_model_timeout,
         max_retries=settings.chat_model_max_retries,
