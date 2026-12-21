@@ -164,7 +164,7 @@ def main():
             result = agent.invoke({"messages": [
                 {"role": "user", "content": question}
             ]})
-            print(result)  # можем просматривать этапы что делала нейронка
+            print(result)  # можем просматривать этапы размышления нейронки. AIMessage - вызов tool, ToolMessage - результат вызова
             print(result["messages"][-1].text)
         else:
             print(answer(question, llm))
