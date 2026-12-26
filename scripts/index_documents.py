@@ -11,12 +11,13 @@ def main() -> None:
     texts = [path.read_text(encoding="utf-8") for path in paths]
 
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=1000,
+        chunk_size=1000,  # символы
         chunk_overlap=100
     )
 
     chunks = []
 
+    # испольузется extend, чтоб не добавлялся список [['add', 'dsada']....]
     for text in texts:
         chunks.extend(splitter.split_text(text))
 
