@@ -2,6 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.models import Chunk
+from config import settings
 
 
 # СТАЛО
@@ -20,9 +21,14 @@ def search_chunks(db: Session, vector: list[float], top_k: int = 3):
 
     # переписали код под SQLAlchemy
     distance = Chunk.embedding.cosine_distance(vector)
-    stmt = select(
-        Chunk.id, Chunk.content, distance
-    ).order_by(distance).limit(top_k)
+    stmt = (
+        select(
+            Chunk.id, Chunk.content, distance
+        )
+        .where(distance <= settings.max_distance)
+        .order_by(distance)
+        .limit(top_k)
+    )
     return db.execute(stmt).all()
 
 

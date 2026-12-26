@@ -10,6 +10,9 @@ from app.services.knowledge import get_context
 def answer(db: Session, question: str, llm: BaseChatModel):
     context = get_context(db, question)
 
+    if not context:
+        return "В базе знаний нет информации для ответа."
+
     # Шаблоны промптов и цепочки LCEL
     prompt = ChatPromptTemplate.from_messages([
         ("system", SYSTEM_PROMPT),
