@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.ai.agent import build_agent
 from app.ai.llm import get_llm
 from app.db.session import get_db
-from app.schemas.ask import ChatRequest, ChatResponse
+from app.schemas.ask import ChatRequest, ChatResponse, AgentRequest
 from app.services.chat import answer
 
 router = APIRouter()
@@ -25,7 +25,7 @@ def ask(
 
 @router.post("/agent")
 def ask_agent(
-        payload: ChatRequest,
+        payload: AgentRequest,
         llm: Annotated[BaseChatModel, Depends(get_llm)],
 ):
     agent = build_agent(llm)
