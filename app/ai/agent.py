@@ -3,9 +3,9 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 
-from ai.prompts import SYSTEM_PROMPT
-from db.session import SessionLocal
-from services.knowledge import get_context
+from app.ai.prompts import SYSTEM_PROMPT
+from app.db.session import SessionLocal
+from app.services.knowledge import get_context
 
 # краткосрочная память
 memory_saver = InMemorySaver()
@@ -13,8 +13,8 @@ memory_saver = InMemorySaver()
 
 @tool
 def search_base(question: str):
-    """Ищет документы векторным поиском по запросу пользователя"""
-    with SessionLocal as db:
+    """Ищет документы векторным поиском по запросу пользователя. Перед ответом пользователю вызывай эту tool"""
+    with SessionLocal() as db:
         return get_context(db, question)
 
 
