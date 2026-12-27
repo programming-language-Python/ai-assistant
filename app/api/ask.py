@@ -5,6 +5,7 @@ from fastapi.params import Depends
 from langchain_core.language_models import BaseChatModel
 from sqlalchemy.orm import Session
 
+from app.ai.agent import build_agent
 from app.ai.llm import get_llm
 from app.db.session import get_db
 from app.schemas.ask import ChatRequest, ChatResponse
@@ -20,3 +21,22 @@ def ask(
         db: Annotated[Session, Depends(get_db)]
 ):
     return ChatResponse(answer=answer(db, payload.question, llm))
+
+
+@router.post("/agent")
+def ask_agent(
+        payload: ChatRequest,
+        llm: Annotated[BaseChatModel, Depends(get_llm)],
+):
+    agent = build_agent(llm)
+
+    results = agent.invoke(
+        {"messages": [("human", payload.question)]},
+        config={
+            "configurable": {
+                "thread_id": payload.thread_id
+            }
+        }
+    )
+
+    return ChatResponse(answer=results["messages"][-1].text)
